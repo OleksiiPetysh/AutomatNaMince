@@ -1,0 +1,15 @@
+C:\semestralka\AutomatNaMince\bin\Debug\net8.0\AutomatNaMince.exe
+C:\semestralka\AutomatNaMince\bin\Debug\net8.0\AutomatNaMince.deps.json
+C:\semestralka\AutomatNaMince\bin\Debug\net8.0\AutomatNaMince.runtimeconfig.json
+C:\semestralka\AutomatNaMince\bin\Debug\net8.0\AutomatNaMince.dll
+C:\semestralka\AutomatNaMince\bin\Debug\net8.0\AutomatNaMince.pdb
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.GeneratedMSBuildEditorConfig.editorconfig
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.AssemblyInfoInputs.cache
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.AssemblyInfo.cs
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.csproj.CoreCompileInputs.cache
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.sourcelink.json
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.dll
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\refint\AutomatNaMince.dll
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.pdb
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\AutomatNaMince.genruntimeconfig.cache
+C:\semestralka\AutomatNaMince\obj\Debug\net8.0\ref\AutomatNaMince.dll
