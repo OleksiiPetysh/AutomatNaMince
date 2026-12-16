@@ -1,5 +1,5 @@
 ﻿
-// Uvodni zprava
+ // Uvodni zprava
 Console.ForegroundColor = ConsoleColor.Cyan;
 Console.WriteLine("Vitejte v automatu na mince!");
 Console.ResetColor();
@@ -27,6 +27,13 @@ while (!konec)
 
     Console.Write("Vyber moznost: ");
     string? volba = Console.ReadLine();
+
+    // Kontrola prazdneho vstupu
+    if (string.IsNullOrWhiteSpace(volba))
+    {
+        ZobrazitChybu("Nezadals zadnou moznost!");
+        continue;
+    }
 
     // Vyhodnoceni volby v hlavnim menu
     switch (volba)
@@ -72,21 +79,17 @@ while (!konec)
             break;
 
         default:
-            // Osetreni neplatne volby
-            Console.ForegroundColor = ConsoleColor.Red;
-
-            if (string.IsNullOrWhiteSpace(volba))
-            {
-                Console.WriteLine("Nezadals zadnou moznost!");
-            }
-            else
-            {
-                Console.WriteLine("Neplatna volba!");
-            }
-
-            Console.ResetColor();
+            ZobrazitChybu("Neplatna volba!");
             break;
     }
+}
+
+// Metoda pro zobrazeni chybove zpravy
+static void ZobrazitChybu(string zprava)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine(zprava);
+    Console.ResetColor();
 }
 
 // Metoda pro zobrazeni nabidky produktu
@@ -120,13 +123,10 @@ static int VybratProdukt(string[] produkty, int[] ceny)
             return -1;
         }
 
-        // Kontrola, zda byl zadan cislo
+        // Kontrola, zda bylo zadano cislo
         if (!int.TryParse(vyber, out int cisloProduktu))
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Musis zadat cislo!");
-            Console.ResetColor();
-
+            ZobrazitChybu("Musis zadat cislo!");
             Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
             continue;
         }
@@ -134,15 +134,12 @@ static int VybratProdukt(string[] produkty, int[] ceny)
         // Kontrola rozsahu cisla produktu
         if (cisloProduktu < 1 || cisloProduktu > produkty.Length)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Neplatne cislo produktu!");
-            Console.ResetColor();
-
+            ZobrazitChybu("Neplatne cislo produktu!");
             Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
             continue;
         }
 
-        // Vráceni indexu vybraneho produktu
+        // Vraceni indexu vybraneho produktu
         return cisloProduktu - 1;
     }
 }
@@ -169,9 +166,7 @@ static bool PotvrditNakup()
                 return false;
 
             default:
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Neplatna volba! Zkus to znovu.");
-                Console.ResetColor();
+                ZobrazitChybu("Neplatna volba! Zkus to znovu.");
                 break;
         }
     }
@@ -181,7 +176,6 @@ static bool PotvrditNakup()
 static void Zaplatit(int cena)
 {
     int zaplaceno = 0;
-    bool zruseno = false;
 
     // Cyklus pro vkladani minci
     while (zaplaceno < cena)
@@ -194,25 +188,22 @@ static void Zaplatit(int cena)
         // Zruseni platby
         if (vstup == "0")
         {
-            zruseno = true;
-            break;
+            Console.WriteLine("Nakup byl zrusen!");
+            Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
+            return;
         }
 
         // Kontrola prazdneho vstupu
         if (string.IsNullOrWhiteSpace(vstup))
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Nezadal jsi minci!");
-            Console.ResetColor();
+            ZobrazitChybu("Nezadal jsi minci!");
             continue;
         }
 
         // Kontrola zadaneho cisla
         if (!int.TryParse(vstup, out int mince))
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Musis zadat cislo!");
-            Console.ResetColor();
+            ZobrazitChybu("Musis zadat cislo!");
             continue;
         }
 
@@ -228,28 +219,17 @@ static void Zaplatit(int cena)
                 break;
 
             default:
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine("Tuto minci automat neprijima!");
-                Console.ResetColor();
+                ZobrazitChybu("Tuto minci automat neprijima!");
                 break;
         }
     }
 
-    // Vyhodnoceni platby
-    switch (zruseno)
-    {
-        case true:
-            Console.WriteLine("Nakup byl zrusen!");
-            Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
-            break;
+    // Uspesne dokonceni platby
+    Console.ForegroundColor = ConsoleColor.Green;
+    Console.WriteLine("Platba uspesna!");
+    Console.ResetColor();
 
-        case false:
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("Platba uspesna!");
-            Console.ResetColor();
-
-            Console.WriteLine($"Vracena castka: {zaplaceno - cena} Kc");
-            Console.WriteLine("Dekujeme za nakup!");
-            break;
-    }
+    // Vypocet vracene castky
+    Console.WriteLine($"Vracena castka: {zaplaceno - cena} Kc");
+    Console.WriteLine("Dekujeme za nakup!");
 }
