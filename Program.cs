@@ -1,5 +1,5 @@
 ﻿
- // Uvodni zprava
+// Uvodni zprava
 Console.ForegroundColor = ConsoleColor.Cyan;
 Console.WriteLine("Vitejte v automatu na mince!");
 Console.ResetColor();
@@ -14,16 +14,7 @@ bool konec = false;
 // Hlavni cyklus programu
 while (!konec)
 {
-    // Zobrazeni hlavniho menu
-    Console.ForegroundColor = ConsoleColor.Yellow;
-    Console.WriteLine("\n==============================");
-    Console.WriteLine("       AUTOMAT NA MINCE");
-    Console.WriteLine("==============================");
-    Console.ResetColor();
-
-    Console.WriteLine("1. Zobrazit nabidku");
-    Console.WriteLine("2. Koupit produkt");
-    Console.WriteLine("3. Konec");
+    ZobrazitHlavniMenu();
 
     Console.Write("Vyber moznost: ");
     string? volba = Console.ReadLine();
@@ -43,34 +34,10 @@ while (!konec)
             break;
 
         case "2":
-            // Zahajeni nakupu
-            Console.WriteLine("\n--- VYBER PRODUKT ---");
-
-            int index = VybratProdukt(produkty, ceny);
-
-            // Ukonceni nakupu pri zruseni vyberu
-            if (index == -1)
-            {
-                break;
-            }
-
-            Console.WriteLine($"\nVybral sis: {produkty[index]}");
-            Console.WriteLine($"Cena: {ceny[index]} Kc");
-
-            // Potvrzeni nakupu
-            if (PotvrditNakup())
-            {
-                Zaplatit(ceny[index]);
-            }
-            else
-            {
-                Console.WriteLine("Nakup byl zrusen!");
-            }
-
+            KoupitProdukt(produkty, ceny);
             break;
 
         case "3":
-            // Ukonceni programu
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("Automat se vypina.");
             Console.ResetColor();
@@ -82,6 +49,20 @@ while (!konec)
             ZobrazitChybu("Neplatna volba!");
             break;
     }
+}
+
+// Metoda pro zobrazeni hlavniho menu
+static void ZobrazitHlavniMenu()
+{
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("\n==============================");
+    Console.WriteLine("       AUTOMAT NA MINCE");
+    Console.WriteLine("==============================");
+    Console.ResetColor();
+
+    Console.WriteLine("1. Zobrazit nabidku");
+    Console.WriteLine("2. Koupit produkt");
+    Console.WriteLine("3. Konec");
 }
 
 // Metoda pro zobrazeni chybove zpravy
@@ -103,10 +84,35 @@ static void ZobrazitNabidku(string[] produkty, int[] ceny)
     }
 }
 
+// Metoda pro nakup produktu
+static void KoupitProdukt(string[] produkty, int[] ceny)
+{
+    Console.WriteLine("\n--- VYBER PRODUKT ---");
+
+    int index = VybratProdukt(produkty, ceny);
+
+    // Ukonceni metody pri zruseni vyberu
+    if (index == -1)
+    {
+        return;
+    }
+
+    Console.WriteLine($"\nVybral sis: {produkty[index]}");
+    Console.WriteLine($"Cena: {ceny[index]} Kc");
+
+    // Kontrola potvrzeni nakupu
+    if (!PotvrditNakup())
+    {
+        Console.WriteLine("Nakup byl zrusen!");
+        return;
+    }
+
+    Zaplatit(ceny[index]);
+}
+
 // Metoda pro vyber produktu
 static int VybratProdukt(string[] produkty, int[] ceny)
 {
-    // Cyklus pro vyber produktu
     while (true)
     {
         ZobrazitNabidku(produkty, ceny);
@@ -139,7 +145,6 @@ static int VybratProdukt(string[] produkty, int[] ceny)
             continue;
         }
 
-        // Vraceni indexu vybraneho produktu
         return cisloProduktu - 1;
     }
 }
@@ -147,7 +152,6 @@ static int VybratProdukt(string[] produkty, int[] ceny)
 // Metoda pro potvrzeni nakupu
 static bool PotvrditNakup()
 {
-    // Cyklus pro potvrzeni nakupu
     while (true)
     {
         Console.WriteLine("\n1. Pokracovat k platbe");
@@ -156,7 +160,6 @@ static bool PotvrditNakup()
 
         string? potvrzeni = Console.ReadLine();
 
-        // Vyhodnoceni potvrzeni
         switch (potvrzeni)
         {
             case "1":
@@ -172,12 +175,28 @@ static bool PotvrditNakup()
     }
 }
 
+// Metoda pro kontrolu platne mince
+static bool JePlatnaMince(int mince)
+{
+    switch (mince)
+    {
+        case 1:
+        case 2:
+        case 5:
+        case 10:
+        case 20:
+            return true;
+
+        default:
+            return false;
+    }
+}
+
 // Metoda pro platbu
 static void Zaplatit(int cena)
 {
     int zaplaceno = 0;
 
-    // Cyklus pro vkladani minci
     while (zaplaceno < cena)
     {
         Console.WriteLine($"Zbyva zaplatit: {cena - zaplaceno} Kc");
@@ -207,21 +226,14 @@ static void Zaplatit(int cena)
             continue;
         }
 
-        // Vyhodnoceni hodnoty mince
-        switch (mince)
+        // Kontrola hodnoty mince
+        if (!JePlatnaMince(mince))
         {
-            case 1:
-            case 2:
-            case 5:
-            case 10:
-            case 20:
-                zaplaceno += mince;
-                break;
-
-            default:
-                ZobrazitChybu("Tuto minci automat neprijima!");
-                break;
+            ZobrazitChybu("Tuto minci automat neprijima!");
+            continue;
         }
+
+        zaplaceno += mince;
     }
 
     // Uspesne dokonceni platby
