@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AutomatNaMince")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93aeed8488ab29cf7a3a57f1040fd4fbdeffc409")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2d142b75de52d11d63d1e708a4cf0e6b673bffa2")]
 [assembly: System.Reflection.AssemblyProductAttribute("AutomatNaMince")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AutomatNaMince")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

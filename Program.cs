@@ -120,26 +120,30 @@ static int VybratProdukt(string[] produkty, int[] ceny)
             return -1;
         }
 
-        // Kontrola zadaneho cisla
-        if (int.TryParse(vyber, out int cisloProduktu))
-        {
-            if (cisloProduktu >= 1 && cisloProduktu <= produkty.Length)
-            {
-                return cisloProduktu - 1;
-            }
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Neplatne cislo produktu!");
-            Console.ResetColor();
-        }
-        else
+        // Kontrola, zda byl zadan cislo
+        if (!int.TryParse(vyber, out int cisloProduktu))
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Musis zadat cislo!");
             Console.ResetColor();
+
+            Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
+            continue;
         }
 
-        Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
+        // Kontrola rozsahu cisla produktu
+        if (cisloProduktu < 1 || cisloProduktu > produkty.Length)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Neplatne cislo produktu!");
+            Console.ResetColor();
+
+            Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
+            continue;
+        }
+
+        // Vráceni indexu vybraneho produktu
+        return cisloProduktu - 1;
     }
 }
 
@@ -203,48 +207,49 @@ static void Zaplatit(int cena)
             continue;
         }
 
-        // Kontrola zadane mince
-        if (int.TryParse(vstup, out int mince))
-        {
-            // Vyhodnoceni hodnoty mince
-            switch (mince)
-            {
-                case 1:
-                case 2:
-                case 5:
-                case 10:
-                case 20:
-                    zaplaceno += mince;
-                    break;
-
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("Tuto minci automat neprijima!");
-                    Console.ResetColor();
-                    break;
-            }
-        }
-        else
+        // Kontrola zadaneho cisla
+        if (!int.TryParse(vstup, out int mince))
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Musis zadat cislo!");
             Console.ResetColor();
+            continue;
+        }
+
+        // Vyhodnoceni hodnoty mince
+        switch (mince)
+        {
+            case 1:
+            case 2:
+            case 5:
+            case 10:
+            case 20:
+                zaplaceno += mince;
+                break;
+
+            default:
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Tuto minci automat neprijima!");
+                Console.ResetColor();
+                break;
         }
     }
 
     // Vyhodnoceni platby
-    if (zruseno)
+    switch (zruseno)
     {
-        Console.WriteLine("Nakup byl zrusen!");
-        Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
-    }
-    else
-    {
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine("Platba uspesna!");
-        Console.ResetColor();
+        case true:
+            Console.WriteLine("Nakup byl zrusen!");
+            Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
+            break;
 
-        Console.WriteLine($"Vracena castka: {zaplaceno - cena} Kc");
-        Console.WriteLine("Dekujeme za nakup!");
+        case false:
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Platba uspesna!");
+            Console.ResetColor();
+
+            Console.WriteLine($"Vracena castka: {zaplaceno - cena} Kc");
+            Console.WriteLine("Dekujeme za nakup!");
+            break;
     }
 }
