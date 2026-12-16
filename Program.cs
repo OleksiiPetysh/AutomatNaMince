@@ -41,107 +41,25 @@ while (!konec)
 
             int index = VybratProdukt(produkty, ceny);
 
-            // Pokracovani pouze pri platnem vyberu
-            if (index != -1)
+            // Ukonceni nakupu pri zruseni vyberu
+            if (index == -1)
             {
-                Console.WriteLine($"\nVybral sis: {produkty[index]}");
-                Console.WriteLine($"Cena: {ceny[index]} Kc");
-
-                string? potvrzeni = "";
-
-                // Potvrzeni nebo zruseni nakupu
-                while (potvrzeni != "1" && potvrzeni != "2")
-                {
-                    Console.WriteLine("\n1. Pokracovat k platbe");
-                    Console.WriteLine("2. Zrusit nakup");
-                    Console.Write("Vyber moznost: ");
-
-                    potvrzeni = Console.ReadLine();
-
-                    if (potvrzeni != "1" && potvrzeni != "2")
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Neplatna volba! Zkus to znovu.");
-                        Console.ResetColor();
-                    }
-                }
-
-                // Vyhodnoceni potvrzeni nakupu
-                switch (potvrzeni)
-                {
-                    case "1":
-                        int zaplaceno = 0;
-                        bool zruseno = false;
-
-                        // Cyklus pro vkladani minci
-                        while (zaplaceno < ceny[index])
-                        {
-                            Console.WriteLine($"Zbyva zaplatit: {ceny[index] - zaplaceno} Kc");
-                            Console.Write("Vloz minci (1, 2, 5, 10, 20) nebo 0 pro storno: ");
-
-                            string? vstup = Console.ReadLine();
-
-                            // Zruseni platby
-                            if (vstup == "0")
-                            {
-                                zruseno = true;
-                                break;
-                            }
-
-                            int mince;
-
-                            // Kontrola prazdneho vstupu
-                            if (string.IsNullOrWhiteSpace(vstup))
-                            {
-                                Console.ForegroundColor = ConsoleColor.Red;
-                                Console.WriteLine("Nezadal jsi minci!");
-                                Console.ResetColor();
-                            }
-                            // Kontrola zadane mince
-                            else if (int.TryParse(vstup, out mince))
-                            {
-                                // Prijeti povolenych minci
-                                if (mince == 1 || mince == 2 || mince == 5 || mince == 10 || mince == 20)
-                                {
-                                    zaplaceno += mince;
-                                }
-                                else
-                                {
-                                    Console.ForegroundColor = ConsoleColor.Red;
-                                    Console.WriteLine("Tuto minci automat neprijima!");
-                                    Console.ResetColor();
-                                }
-                            }
-                            else
-                            {
-                                Console.ForegroundColor = ConsoleColor.Red;
-                                Console.WriteLine("Musis zadat cislo!");
-                                Console.ResetColor();
-                            }
-                        }
-
-                        // Vyhodnoceni platby
-                        if (zruseno)
-                        {
-                            Console.WriteLine("Nakup byl zrusen!");
-                            Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
-                        }
-                        else
-                        {
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            Console.WriteLine("Platba uspesna!");
-                            Console.ResetColor();
-
-                            Console.WriteLine($"Vracena castka: {zaplaceno - ceny[index]} Kc");
-                            Console.WriteLine("Dekujeme za nakup!");
-                        }
-                        break;
-
-                    case "2":
-                        Console.WriteLine("Nakup byl zrusen!");
-                        break;
-                }
+                break;
             }
+
+            Console.WriteLine($"\nVybral sis: {produkty[index]}");
+            Console.WriteLine($"Cena: {ceny[index]} Kc");
+
+            // Potvrzeni nakupu
+            if (PotvrditNakup())
+            {
+                Zaplatit(ceny[index]);
+            }
+            else
+            {
+                Console.WriteLine("Nakup byl zrusen!");
+            }
+
             break;
 
         case "3":
@@ -159,7 +77,7 @@ while (!konec)
 
             if (string.IsNullOrWhiteSpace(volba))
             {
-                Console.WriteLine("Nezadal jsi zadnou moznost!");
+                Console.WriteLine("Nezadals zadnou moznost!");
             }
             else
             {
@@ -223,6 +141,110 @@ static int VybratProdukt(string[] produkty, int[] ceny)
 
         Console.WriteLine("Zkus to znovu nebo zadej 0 pro zruseni.");
     }
+}
 
-    return -1;
+// Metoda pro potvrzeni nakupu
+static bool PotvrditNakup()
+{
+    // Cyklus pro potvrzeni nakupu
+    while (true)
+    {
+        Console.WriteLine("\n1. Pokracovat k platbe");
+        Console.WriteLine("2. Zrusit nakup");
+        Console.Write("Vyber moznost: ");
+
+        string? potvrzeni = Console.ReadLine();
+
+        // Vyhodnoceni potvrzeni
+        switch (potvrzeni)
+        {
+            case "1":
+                return true;
+
+            case "2":
+                return false;
+
+            default:
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Neplatna volba! Zkus to znovu.");
+                Console.ResetColor();
+                break;
+        }
+    }
+}
+
+// Metoda pro platbu
+static void Zaplatit(int cena)
+{
+    int zaplaceno = 0;
+    bool zruseno = false;
+
+    // Cyklus pro vkladani minci
+    while (zaplaceno < cena)
+    {
+        Console.WriteLine($"Zbyva zaplatit: {cena - zaplaceno} Kc");
+        Console.Write("Vloz minci (1, 2, 5, 10, 20) nebo 0 pro storno: ");
+
+        string? vstup = Console.ReadLine();
+
+        // Zruseni platby
+        if (vstup == "0")
+        {
+            zruseno = true;
+            break;
+        }
+
+        // Kontrola prazdneho vstupu
+        if (string.IsNullOrWhiteSpace(vstup))
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Nezadal jsi minci!");
+            Console.ResetColor();
+            continue;
+        }
+
+        // Kontrola zadane mince
+        if (int.TryParse(vstup, out int mince))
+        {
+            // Vyhodnoceni hodnoty mince
+            switch (mince)
+            {
+                case 1:
+                case 2:
+                case 5:
+                case 10:
+                case 20:
+                    zaplaceno += mince;
+                    break;
+
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Tuto minci automat neprijima!");
+                    Console.ResetColor();
+                    break;
+            }
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Musis zadat cislo!");
+            Console.ResetColor();
+        }
+    }
+
+    // Vyhodnoceni platby
+    if (zruseno)
+    {
+        Console.WriteLine("Nakup byl zrusen!");
+        Console.WriteLine($"Vracime penize: {zaplaceno} Kc");
+    }
+    else
+    {
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Platba uspesna!");
+        Console.ResetColor();
+
+        Console.WriteLine($"Vracena castka: {zaplaceno - cena} Kc");
+        Console.WriteLine("Dekujeme za nakup!");
+    }
 }
